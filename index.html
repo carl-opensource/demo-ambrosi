@@ -199,7 +199,7 @@ for(const[x,y]of[[-1,1],[1,1],[-1,-1],[1,-1]]){const sc=new THREE.Mesh(new THREE
 const VALS=[["00052","anni di esperienza","Ambrosi, nel settore automotive"],["00003","regioni","Umbria, Lazio e Toscana"],["00024","mesi di garanzia","sull'usato Autogroup, fino a 24 mesi"],["30000","metri quadrati","il parco usato Autogroup a Baschi"]];
 let vi=-1;const rb=document.getElementById("rb"),rs=document.getElementById("rs"),dots=[...document.querySelectorAll("#dots i")];
 function show(k){vi=k;const v=VALS[k][0];
-  drums.forEach((d,i)=>{const dig=+v[i];const base=Math.ceil(d.target/10)*10;let t=base+dig;if(t<=d.target)t+=10;t+=(N-1-i)*10;d.target=t;});
+  drums.forEach((d,i)=>{const dig=+v[i];const base=Math.ceil(d.target/10)*10;let t=base+dig;if(t<=d.target)t+=10;t+=i===N-1?10:0;d.target=t;});
   rb.textContent=VALS[k][1];rs.textContent=VALS[k][2];dots.forEach((e,i)=>e.classList.toggle("on",i===k));}
 const red=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;
@@ -212,10 +212,10 @@ let nextAt=performance.now()+3600;
 const T0=performance.now();
 function loop(now){
   if(!red&&now>nextAt){show((vi+1)%VALS.length);nextAt=now+3600;}
-  drums.forEach(d=>{d.cur+=(d.target-d.cur)*Math.min(1,.045);d.m.rotation.y=-(d.cur%10+.0)/10*Math.PI*2-Math.PI/10;});
+  drums.forEach(d=>{d.cur+=(d.target-d.cur)*.075;d.m.rotation.y=-(d.cur%10+.0)/10*Math.PI*2-Math.PI/10;});
   const t=(now-T0)/1000;
   rig.rotation.y=-.42+mx*.25+(red?0:Math.sin(t*.3)*.04);rig.rotation.x=.12+my*.12;
-  cam.position.set(0,.6,13.5);cam.lookAt(0,0,0);
+  cam.position.set(0,.6,19);cam.lookAt(0,0,0);
   R.render(S,cam);requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
