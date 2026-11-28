@@ -117,7 +117,7 @@ h1,h2,h3{font-weight:800;letter-spacing:-.035em;line-height:1.02}
 .md a{display:inline-block;margin-top:8px;font-weight:700;font-size:13.5px;text-decoration:underline;text-underline-offset:3px}
 /* autogroup */
 .ag{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
-.big{font-size:clamp(80px,10vw,150px);font-weight:800;letter-spacing:-.05em;line-height:.85;color:var(--am)}
+.big{white-space:nowrap;font-size:clamp(56px,7.4vw,120px);font-weight:800;letter-spacing:-.05em;line-height:.85;color:var(--am)}
 .agl{list-style:none;margin-top:24px;display:grid;gap:10px}
 .agl li{display:flex;gap:12px;align-items:flex-start;color:#cfd5df}
 .agl svg{flex:none;width:20px;height:20px;color:var(--am);margin-top:2px}
@@ -300,7 +300,7 @@ scene.add(new THREE.HemisphereLight(0xdfe6ef,0x0a1020,.9));const dl=new THREE.Di
 const K=.755,X=lo=>(lo-12.5)*K,Z=la=>-(la-42);
 const RG={9:"Toscana",10:"Umbria",12:"Lazio"},RC={Umbria:0x8FB8A0,Lazio:0xC9A46A,Toscana:0x9BB1D6};
 const mGrey=[new THREE.MeshStandardMaterial({color:0x222b3e,roughness:.5,metalness:.35,envMapIntensity:.5}),new THREE.MeshStandardMaterial({color:0x121a2c,roughness:.7})];
-const mats={};Object.entries(RC).forEach(([k,c])=>{mats[k]=[new THREE.MeshPhysicalMaterial({color:new THREE.Color(c).multiplyScalar(.55),roughness:.35,metalness:.2,clearcoat:1,clearcoatRoughness:.25,envMapIntensity:.9}),new THREE.MeshStandardMaterial({color:new THREE.Color(c).multiplyScalar(.28),roughness:.6})]});
+const mats={};Object.entries(RC).forEach(([k,c])=>{mats[k]=[new THREE.MeshPhysicalMaterial({color:new THREE.Color(c).multiplyScalar(.5),roughness:.35,metalness:.2,clearcoat:1,clearcoatRoughness:.25,envMapIntensity:.9}),new THREE.MeshStandardMaterial({color:new THREE.Color(c).multiplyScalar(.28),roughness:.6})]});
 const edgeM=new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.12});
 const map=new THREE.Group();scene.add(map);const regMeshes={Umbria:[],Lazio:[],Toscana:[]};
 IT.forEach(([code,reg,acr,polys])=>{const rn=RG[reg];const depth=rn?.045:.016;
@@ -325,7 +325,7 @@ const rlabs=[["UMBRIA",12.6,42.95],["LAZIO",12.45,42.0],["TOSCANA",11.4,43.35]].
 let flags=SEDI.map(()=>true),selI=-1;
 window.mapFilter=(f,s)=>{flags=f;selI=s;
  const R2={Umbria:false,Lazio:false,Toscana:false};SEDI.forEach((x,i)=>{if(f[i])R2[x.r]=true});
- Object.entries(regMeshes).forEach(([k,ms])=>ms.forEach(m=>{m.material[0].emissive=new THREE.Color(RC[k]).multiplyScalar(R2[k]?.12:0);m.material[0].color=new THREE.Color(RC[k]).multiplyScalar(R2[k]?.62:.3)}));
+ Object.entries(regMeshes).forEach(([k,ms])=>ms.forEach(m=>{m.material[0].emissive=new THREE.Color(RC[k]).multiplyScalar(R2[k]?.12:0);m.material[0].color=new THREE.Color(RC[k]).multiplyScalar(R2[k]?.5:.22)}));
  if(s>=0){const p=pins[s].p;goal={t:p.clone().setY(.03),d:1.5}}else{const on=pins.filter((p,i)=>f[i]);if(on.length){const c=on.reduce((a,p)=>a.add(p.p),new THREE.Vector3()).multiplyScalar(1/on.length);let r=0;on.forEach(p=>r=Math.max(r,p.p.distanceTo(c)));goal={t:c.setY(.03),d:Math.max(1.9,r*3.4)}}}};
 let goal={t:new THREE.Vector3(X(12.3),.03,Z(42.85)),d:3.2};
 let W=1,H=1,mob=false;
