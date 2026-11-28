@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ambrosi · Umbria, Lazio e Toscana (demo)</title>
+<meta name="description" content="Demo di restyling non ufficiale per Ambrosi S.p.A., realizzata da CarlHost.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bone:#ebeae5;--ink:#191b1d;--grey:#6b6e70;--line:#d3d2cc;--amber:#f0b429;--steel:#9aa1a6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bone);color:var(--ink);font:400 16px/1.6 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.demo{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--ink);color:#e8e8e4;font-size:12px;text-align:center;padding:6px 12px}
+.demo b{font-weight:700}.demo a{color:var(--amber)}
+nav{position:fixed;top:30px;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:12px clamp(16px,4vw,44px)}
+.logo{font:700 26px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-decoration:none;background:rgba(235,234,229,.85);backdrop-filter:blur(10px);padding:8px 14px;border-radius:10px}
+.nl{display:flex;gap:2px;background:rgba(235,234,229,.85);backdrop-filter:blur(10px);padding:4px;border-radius:12px}
+.nl a{text-decoration:none;font-size:13.5px;font-weight:600;padding:8px 13px;border-radius:9px}
+.nl a:hover{background:rgba(25,27,29,.07)}
+.nl a.wa{background:var(--ink);color:#fff}
+@media(max-width:720px){.nl a:not(.wa){display:none}}
+.hero{position:relative;height:100vh;min-height:640px;overflow:hidden;background:radial-gradient(120% 90% at 70% 40%,#f6f5f1 0%,#e3e2dc 60%,#d6d5ce 100%)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hc{position:absolute;left:clamp(16px,5vw,72px);top:50%;transform:translateY(-44%);max-width:520px;z-index:2}
+.hc h1{font:600 clamp(54px,7.6vw,112px)/.88 "Barlow Condensed",sans-serif;letter-spacing:-.01em;text-transform:none}
+.hc p{margin-top:20px;font-size:17px;max-width:42ch;color:#3a3d40}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 20px;border-radius:12px;font-weight:700;font-size:14px;text-decoration:none;border:0;cursor:pointer}
+.btn svg{width:18px;height:18px}
+.btn.k{background:var(--ink);color:#fff}
+.btn.o{border:1.5px solid var(--ink)}
+.btn.y{background:var(--amber);color:var(--ink)}
+.btn:focus-visible,.chips button:focus-visible,.nl a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.read{position:absolute;right:clamp(16px,5vw,72px);bottom:clamp(36px,9vh,90px);z-index:2;text-align:right;min-width:260px}
+.read b{display:block;font:600 22px/1.1 "Barlow Condensed",sans-serif}
+.read span{font-size:14px;color:var(--grey)}
+.dots{display:flex;gap:6px;justify-content:flex-end;margin-top:12px}
+.dots i{width:22px;height:3px;background:#c3c2bb;border-radius:2px;transition:background .4s}
+.dots i.on{background:var(--ink)}
+@media(max-width:900px){.hc{top:auto;bottom:40px;transform:none}.read{display:none}}
+.sec{max-width:1180px;margin:0 auto;padding:clamp(72px,11vw,128px) clamp(16px,4vw,40px)}
+h2{font:600 clamp(42px,5.6vw,72px)/.95 "Barlow Condensed",sans-serif;max-width:16ch}
+.lead{margin-top:16px;max-width:58ch;color:var(--grey);font-size:17px}
+.reg{margin-top:52px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rg{border-top:3px solid var(--ink);padding-top:18px}
+.rg h3{font:600 34px/1 "Barlow Condensed",sans-serif}
+.rg ul{list-style:none;margin-top:14px}
+.rg li{padding:14px 0;border-bottom:1px solid var(--line)}
+.rg li b{display:block;font-weight:700}
+.rg li span{display:block;font-size:14px;color:var(--grey)}
+.rg li em{display:inline-block;margin-top:6px;font-style:normal;font-size:12.5px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+@media(max-width:900px){.reg{grid-template-columns:1fr}}
+.hrs{margin-top:22px;font-size:14px;color:var(--grey)}
+.ag{background:var(--ink);color:#ecebe6}
+.ag .sec{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.ag .lead{color:#b5b6b2}
+.big{font:600 clamp(90px,14vw,190px)/.8 "Barlow Condensed",sans-serif;color:var(--amber)}
+.big small{display:block;font-size:22px;color:#ecebe6;margin-top:12px;font-weight:500}
+@media(max-width:900px){.ag .sec{grid-template-columns:1fr}}
+.wa{}
+#whatsapp .sec{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+@media(max-width:900px){#whatsapp .sec{grid-template-columns:1fr}}
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+.l{font-size:13px;font-weight:700;color:var(--grey);margin:4px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.chips button{font:600 13.5px "Instrument Sans",sans-serif;color:var(--ink);background:var(--bone);border:1px solid var(--line);border-radius:9px;padding:8px 13px;cursor:pointer}
+.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bub{background:#dcf8c6;border-radius:14px 14px 14px 4px;padding:14px 16px;font-size:15px;margin:6px 0 10px}
+.route{font-size:12.5px;color:var(--grey);margin-bottom:16px}
+footer{border-top:1px solid var(--line);font-size:13.5px;color:var(--grey)}
+footer .in{max-width:1180px;margin:0 auto;padding:34px clamp(16px,4vw,40px);display:flex;gap:40px;justify-content:space-between;flex-wrap:wrap}
+footer b{color:var(--ink)}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Demo di restyling</b> non ufficiale per Ambrosi S.p.A., realizzata da <a href="https://carlhost.com" target="_blank" rel="noopener">CarlHost</a>. Sedi, marchi e contatti dal sito attuale.</div>
+<nav><a class="logo" href="#">AMBROSI</a><div class="nl"><a href="#sedi">Sedi e marchi</a><a href="#autogroup">Autogroup</a><a href="tel:+390756970511">075 697 0511</a><a class="wa" href="#whatsapp">WhatsApp</a></div></nav>
+<main>
+<section class="hero" aria-label="Contachilometri Ambrosi">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="hc">
+    <h1 class="rv">Più di cinquant'anni di strada.</h1>
+    <p class="rv">Concessionaria ufficiale Volvo, BMW, MINI, Land Rover, Jaguar, Subaru, MG, Triumph e altri marchi, con sedi in Umbria, Lazio e Toscana.</p>
+    <div class="cta rv"><a class="btn k" href="#whatsapp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>Scrivici su WhatsApp</a><a class="btn o" href="#sedi">Trova la sede</a></div>
+  </div>
+  <div class="read" aria-live="polite"><b id="rb">anni di esperienza</b><span id="rs">Ambrosi, nel settore automotive</span><div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
+</section>
+
+<section class="sec" id="sedi">
+  <h2 class="rv">Tre regioni, una sola concessionaria.</h2>
+  <p class="lead rv">Ogni sede con i suoi marchi. Orari vendita ed esposizione: lunedì-sabato, 9:00-13:00 e 15:00-19:00.</p>
+  <div class="reg">
+    <div class="rg rv"><h3>Umbria</h3><ul>
+      <li><b>Perugia, Corciano</b><span>Via P. Togliatti 56, loc. Taverne</span><em>Volvo, Subaru, Omoda, Jaecoo, Lynk &amp; Co, Changan</em></li>
+      <li><b>Perugia, usato</b><span>SS Trasimeno Ovest, svincolo Corciano</span><em>Auto usate</em></li>
+      <li><b>Foligno</b><span>Via F. Santocchia 112</span><em>Volvo, Subaru</em></li>
+      <li><b>Terni</b><span>Via Aldo Bartocci 15</span><em>BMW, MINI, Land Rover, Jaguar, Subaru, MG</em></li>
+      <li><b>Baschi, Autogroup</b><span>Via degli Artigiani 2</span><em>Usato di tutti i marchi</em></li>
+    </ul></div>
+    <div class="rg rv"><h3>Lazio</h3><ul>
+      <li><b>Viterbo, Via Cassia Nord</b><span>Strada statale Cassia Nord km 85,900</span><em>BMW, MINI, Volvo, Subaru, Omoda, Jaecoo, Triumph</em></li>
+      <li><b>Viterbo, Cassia Nord km 86</b><span>Strada statale Cassia Nord km 86</span><em>Changan</em></li>
+      <li><b>Viterbo, Via dell'Industria</b><span>Via dell'Industria snc</span><em>Land Rover, Jaguar</em></li>
+    </ul></div>
+    <div class="rg rv"><h3>Toscana</h3><ul>
+      <li><b>Arezzo, Via Mattei</b><span>Via Enrico Mattei 51</span><em>Volvo</em></li>
+      <li><b>Arezzo, Via Edison</b><span>Via Edison 18</span><em>Alfa Romeo, Jeep, Kia</em></li>
+      <li><b>Camucia, Cortona</b><span>Loc. Le Piagge 5/A</span><em>Alfa Romeo, Jeep, Kia</em></li>
+    </ul></div>
+  </div>
+  <p class="hrs rv">Relazioni clienti: <a href="tel:+390756970511">075 697 0511</a> · info@ambrosispa.it</p>
+</section>
+
+<section class="ag" id="autogroup"><div class="sec">
+  <div class="big rv">30.000 m²<small>di usato Autogroup, a Baschi</small></div>
+  <div><h2 class="rv">Autogroup, l'usato Ambrosi.</h2><p class="lead rv">Uno dei più grandi parchi di auto usate in Italia. Ogni auto passa controlli accurati ed è garantita fino a 24 mesi, con pratiche finanziarie, assicurative e manutenzione seguite dallo stesso team.</p><div class="cta rv"><a class="btn y" href="#whatsapp">Chiedi un usato</a></div></div>
+</div></section>
+
+<section id="whatsapp"><div class="sec">
+  <div><h2 class="rv">Scrivici, ti rispondiamo noi.</h2><p class="lead rv">Scegli sede e richiesta. Il messaggio è già scritto e arriva al WhatsApp di Ambrosi.</p></div>
+  <div class="box rv">
+    <div class="l">Sede</div><div class="chips" id="cS"><button class="on">Perugia</button><button>Foligno</button><button>Terni</button><button>Baschi Autogroup</button><button>Viterbo</button><button>Arezzo</button><button>Camucia</button></div>
+    <div class="l">Mi serve</div><div class="chips" id="cW"><button class="on">un preventivo per un'auto nuova</button><button>un'auto usata</button><button>il noleggio a lungo termine</button><button>prenotare un tagliando</button><button>una consulenza online</button></div>
+    <div class="bub" id="bub"></div><p class="route">Il messaggio arriva a: Ambrosi Auto SPA, WhatsApp Business</p>
+    <a class="btn k" id="go" href="#" target="_blank" rel="noopener">Apri WhatsApp</a>
+  </div>
+</div></section>
+</main>
+<footer><div class="in"><div><b>Ambrosi S.p.A.</b><br>Via P. Togliatti 56, Corciano (PG) · 075 697 0511</div><div><b>Questa è una demo</b><br>Restyling dimostrativo non ufficiale, realizzato da CarlHost. Non indicizzato.</div></div></footer>
+<script>
+let s="Perugia",w="un preventivo per un'auto nuova";
+function upd(){const t=`Salve, vorrei ${w} presso la sede Ambrosi di ${s}.`;document.getElementById("bub").textContent=t;document.getElementById("go").href="https://wa.me/393891877592?text="+encodeURIComponent(t);}
+[["cS",v=>s=v],["cW",v=>w=v]].forEach(([id,f])=>document.getElementById(id).addEventListener("click",e=>{const x=e.target.closest("button");if(!x)return;x.parentNode.querySelectorAll("button").forEach(y=>y.classList.toggle("on",y===x));f(x.textContent);upd();}));upd();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
+const cv=document.getElementById("gl");
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.ACESFilmicToneMapping;
+const S=new THREE.Scene();
+const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,.1,100);
+const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(-4,6,8);S.add(key);
+// digit texture: canvas vertical = drum axis, canvas horizontal = around the drum
+const W=2048,H=256,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
+g.fillStyle="#141517";g.fillRect(0,0,W,H);
+g.fillStyle="#f3f1ea";g.font="600 176px 'Barlow Condensed', 'Arial Narrow', sans-serif";g.textAlign="center";g.textBaseline="middle";
+function drawDigits(){g.fillStyle="#141517";g.fillRect(0,0,W,H);g.fillStyle="#f3f1ea";
+  for(let d=0;d<10;d++){g.save();g.translate((d+.5)*W/10,H/2);g.rotate(-Math.PI/2);g.fillText(String(d),0,8);g.restore();}
+  for(let d=0;d<=10;d++){g.fillStyle="rgba(255,255,255,.06)";g.fillRect(d*W/10-1,0,2,H);g.fillStyle="#f3f1ea";}
+  tex.needsUpdate=true;}
+const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
+drawDigits();document.fonts&&document.fonts.ready.then(drawDigits);
+const N=5,DR=1,DH=1.25,GAP=.12;
+const drumM=new THREE.MeshStandardMaterial({map:tex,roughness:.45,metalness:.1});
+const sideM=new THREE.MeshStandardMaterial({color:0x2a2c2f,roughness:.35,metalness:.8});
+const steel=new THREE.MeshStandardMaterial({color:0xc9ccce,roughness:.28,metalness:1});
+const amber=new THREE.MeshStandardMaterial({color:0xf0b429,roughness:.4,metalness:.2,emissive:0x5a3c00,emissiveIntensity:.25});
+const rig=new THREE.Group();S.add(rig);
+const drums=[];
+for(let i=0;i<N;i++){
+  const outer=new THREE.Group();outer.rotation.z=-Math.PI/2;outer.position.x=(i-(N-1)/2)*(DH+GAP);rig.add(outer);
+  const m=new THREE.Mesh(new THREE.CylinderGeometry(DR,DR,DH,96,1,true),drumM);outer.add(m);
+  for(const s of[-1,1]){const cap=new THREE.Mesh(new THREE.CylinderGeometry(DR*1.04,DR*1.04,.05,96),sideM);cap.position.y=s*(DH/2+.02);outer.add(cap);}
+  drums.push({m,cur:0,target:0});
+}
+// axle
+const ax=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,N*(DH+GAP)+1.2,32),steel);ax.rotation.z=Math.PI/2;rig.add(ax);
+// housing: frame with a window in front
+const fw=N*(DH+GAP)+.7,fh=3.1,fd=2.6;
+const shape=new THREE.Shape();const rr=.35;
+const rect=(s,w,h,r)=>{s.moveTo(-w/2+r,-h/2);s.lineTo(w/2-r,-h/2);s.quadraticCurveTo(w/2,-h/2,w/2,-h/2+r);s.lineTo(w/2,h/2-r);s.quadraticCurveTo(w/2,h/2,w/2-r,h/2);s.lineTo(-w/2+r,h/2);s.quadraticCurveTo(-w/2,h/2,-w/2,h/2-r);s.lineTo(-w/2,-h/2+r);s.quadraticCurveTo(-w/2,-h/2,-w/2+r,-h/2);};
+rect(shape,fw+.9,fh+.9,.5);const hole=new THREE.Path();rect(hole,fw-.25,1.5,.18);shape.holes.push(hole);
+const bezel=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:.32,bevelEnabled:true,bevelSize:.08,bevelThickness:.08,bevelSegments:6,curveSegments:24}),steel);
+bezel.position.z=DR+.06;rig.add(bezel);
+// back plate
+const back=new THREE.Mesh(new THREE.BoxGeometry(fw+.9,fh+.9,.2),new THREE.MeshStandardMaterial({color:0x1d1f21,roughness:.6,metalness:.4}));back.position.z=-DR-.3;rig.add(back);
+// index marks + amber pointer line
+for(const y of[.82,-.82]){const b=new THREE.Mesh(new THREE.BoxGeometry(fw-.4,.04,.04),amber);b.position.set(0,y,DR+.44);rig.add(b);}
+const tick=new THREE.Mesh(new THREE.BoxGeometry(.06,.38,.06),amber);tick.position.set(-fw/2+.05,0,DR+.46);rig.add(tick);
+const tick2=tick.clone();tick2.position.x=fw/2-.05;rig.add(tick2);
+// glass
+const glass=new THREE.Mesh(new THREE.PlaneGeometry(fw-.25,1.5),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.05,transmission:.95,transparent:true,opacity:.18,metalness:0,clearcoat:1}));glass.position.z=DR+.2;rig.add(glass);
+// screws
+for(const[x,y]of[[-1,1],[1,1],[-1,-1],[1,-1]]){const sc=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.06,24),steel);sc.rotation.x=Math.PI/2;sc.position.set(x*(fw/2+.15),y*(fh/2+.1),DR+.5);rig.add(sc);}
+// values
+const VALS=[["00052","anni di esperienza","Ambrosi, nel settore automotive"],["00003","regioni","Umbria, Lazio e Toscana"],["00024","mesi di garanzia","sull'usato Autogroup, fino a 24 mesi"],["30000","metri quadrati","il parco usato Autogroup a Baschi"]];
+let vi=-1;const rb=document.getElementById("rb"),rs=document.getElementById("rs"),dots=[...document.querySelectorAll("#dots i")];
+function show(k){vi=k;const v=VALS[k][0];
+  drums.forEach((d,i)=>{const dig=+v[i];const base=Math.ceil(d.target/10)*10;let t=base+dig;if(t<=d.target)t+=10;t+=(N-1-i)*10;d.target=t;});
+  rb.textContent=VALS[k][1];rs.textContent=VALS[k][2];dots.forEach((e,i)=>e.classList.toggle("on",i===k));}
+const red=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;
+  if(w>900)cam.setViewOffset(w,h,-w*.2,0,w,h);else cam.clearViewOffset();
+  cam.updateProjectionMatrix();rig.scale.setScalar(w<600?.62:w<900?.8:1);rig.position.y=w<900?1.9:0;}
+addEventListener("resize",size);size();
+let mx=0,my=0;addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;});
+show(0);if(red)drums.forEach(d=>d.cur=d.target);
+let nextAt=performance.now()+3600;
+const T0=performance.now();
+function loop(now){
+  if(!red&&now>nextAt){show((vi+1)%VALS.length);nextAt=now+3600;}
+  drums.forEach(d=>{d.cur+=(d.target-d.cur)*Math.min(1,.045);d.m.rotation.y=-(d.cur%10+.0)/10*Math.PI*2-Math.PI/10;});
+  const t=(now-T0)/1000;
+  rig.rotation.y=-.42+mx*.25+(red?0:Math.sin(t*.3)*.04);rig.rotation.x=.12+my*.12;
+  cam.position.set(0,.6,13.5);cam.lookAt(0,0,0);
+  R.render(S,cam);requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
